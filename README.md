@@ -193,32 +193,6 @@ Log in at `http://localhost:5173/login` with these credentials to access the Adm
 
 ---
 
-## API Endpoint Overview
-
-### Authentication (`/api/auth`)
-- `POST /api/auth/register` — Register a new Normal User (`USER`)
-- `POST /api/auth/login` — Single login endpoint for all roles (`ADMIN`, `USER`, `STORE_OWNER`)
-- `GET /api/auth/me` — Get current authenticated user profile (protected)
-- `PUT /api/auth/password` — Update password for authenticated user (protected)
-
-### System Administrator (`/api/admin`, requires `ADMIN` role)
-- `GET /api/admin/stats` — Get total users, total stores, and total ratings
-- `GET /api/admin/users` — List users with filtering (`name`, `email`, `address`, `role`), sorting (`sortBy`, `sortOrder`), and pagination
-- `GET /api/admin/users/:id` — View user details (includes owned store & average rating if `STORE_OWNER`)
-- `POST /api/admin/users` — Create a new user (`USER`, `ADMIN`, or `STORE_OWNER`)
-- `GET /api/admin/store-owners` — List store owners and assignment status
-- `GET /api/admin/stores` — List stores with filtering (`name`, `email`, `address`), sorting, and pagination
-- `POST /api/admin/stores` — Create a new store (optionally linking an existing or newly created Store Owner)
-
-### Normal User (`/api/user`, requires `USER` role)
-- `GET /api/user/stores` — List and search stores by `name` and `address`, with sorting, overall rating, and current user's submitted rating
-- `POST /api/user/stores/:storeId/rating` — Submit a rating (1–5) for a store
-- `PUT /api/user/stores/:storeId/rating` — Modify an existing rating (1–5) for a store
-
-### Store Owner (`/api/owner`, requires `STORE_OWNER` role)
-- `GET /api/owner/dashboard` — View owned store details, average rating, total ratings, and sortable list of users who rated the store
-
----
 
 ## Validation Rules
 
